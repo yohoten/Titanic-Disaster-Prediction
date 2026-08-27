@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic - Machine Learning from Disaster</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-dim: #0ea5e9;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --danger: #f87171;
+            --border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: var(--accent-dim);
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #1e3a5f 100%);
+            padding: 80px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 28px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dim);
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-hover);
+            text-decoration: none;
+        }
+
+        /* Stats */
+        .stats {
+            padding: 40px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        /* Sections */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title .icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(56, 189, 248, 0.1);
+            border-radius: 8px;
+            color: var(--accent);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .card p, .card li {
+            color: var(--text-secondary);
+        }
+
+        /* Progress */
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .progress-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-title {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--bg-hover);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .progress-fill.done { background: var(--success); }
+        .progress-fill.partial { background: var(--warning); }
+        .progress-fill.pending { background: var(--text-secondary); }
+
+        .progress-count {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+
+        /* File tree */
+        .file-tree {
+            font-family: 'JetBrains Mono', monospace;
+            background: #0b1120;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .file-item {
+            padding: 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+        }
+
+        .file-item.directory {
+            color: var(--accent);
+        }
+
+        .file-item a {
+            color: var(--text-secondary);
+        }
+
+        .file-item a:hover {
+            color: var(--accent);
+        }
+
+        .file-icon {
+            width: 18px;
+            text-align: center;
+        }
+
+        .indent {
+            margin-left: 24px;
+        }
+
+        /* Data table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            font-size: 0.9rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table th {
+            background: rgba(56, 189, 248, 0.05);
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .data-table tr:hover td {
+            background: rgba(56, 189, 248, 0.03);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .tag-int { background: rgba(74, 222, 128, 0.15); color: var(--success); }
+        .tag-str { background: rgba(251, 191, 36, 0.15); color: var(--warning); }
+        .tag-float { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checklist li::before {
+            content: '◯';
+            color: var(--text-secondary);
+        }
+
+        .checklist li.done::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* Code block */
+        .code-block {
+            background: #0b1120;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            overflow-x: auto;
+            margin-top: 12px;
+        }
+
+        .code-block .comment { color: #64748b; }
+        .code-block .command { color: var(--accent); }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+            .section-title { font-size: 1.4rem; }
+            .card { padding: 20px; }
+            .data-table { font-size: 0.8rem; }
+            .data-table th, .data-table td { padding: 8px 10px; }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="badge">🚢 Kaggle Getting Started Competition</div>
+            <h1>Titanic - Machine Learning from Disaster</h1>
+            <p>
+                使用机器学习预测泰坦尼克号沉船事故中乘客是否存活。
+                这是 Kaggle 最经典的入门竞赛：根据乘客信息（姓名、年龄、性别、舱位等）构建二分类模型，回答「什么样的人更有可能幸存？」
+            </p>
+            <div class="hero-actions">
+                <a href="titanic-machine-learning-from-disaster.ipynb" class="btn btn-primary">
+                    📓 打开主 Notebook
+                </a>
+                <a href="https://www.kaggle.com/c/titanic" target="_blank" class="btn btn-secondary">
+                    🌐 Kaggle 竞赛页面
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-label">训练集</div>
+                <div class="stat-value">891</div>
+                <div class="stat-desc">含 Survived 标签</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">测试集</div>
+                <div class="stat-value">418</div>
+                <div class="stat-desc">待预测</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">评估指标</div>
+                <div class="stat-value">Accuracy</div>
+                <div class="stat-desc">预测正确率</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">任务类型</div>
+                <div class="stat-value">Binary</div>
+                <div class="stat-desc">二分类问题</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">
+                <span class="icon">📁</span>
+                项目结构
+            </h2>
+            <div class="card">
+                <div class="file-tree">
+                    <div class="file-item directory">
+                        <span class="file-icon">📂</span> Titanic - Machine Learning from Disaster/
+                    </div>
+                    <div class="file-item indent directory">
+                        <span class="file-icon">📂</span> data/
+                    </div>
+                    <div class="file-item indent indent">
+                        <span class="file-icon">📄</span> <a href="data/train.csv">train.csv</a> — 训练集（891 条）
+                    </div>
+                    <div class="file-item indent indent">
+                        <span class="file-icon">📄</span> <a href="data/test.csv">test.csv</a> — 测试集（418 条）
+                    </div>
+                    <div class="file-item indent indent">
+                        <span class="file-icon">📄</span> <a href="data/gender_submission.csv">gender_submission.csv</a> — 示例提交
+                    </div>
+                    <div class="file-item indent directory">
+                        <span class="file-icon">📂</span> sorce/ — 源码目录
+                    </div>
+                    <div class="file-item indent directory">
+                        <span class="file-icon">📂</span> model/ — 模型相关文件
+                    </div>
+                    <div class="file-item indent">
+                        <span class="file-icon">📓</span> <a href="titanic-machine-learning-from-disaster.ipynb">titanic-machine-learning-from-disaster.ipynb</a> — 主 Notebook
+                    </div>
+                    <div class="file-item indent">
+                        <span class="file-icon">📄</span> <a href="README.md">README.md</a> — 项目说明
+                    </div>
+                    <div class="file-item indent">
+                        <span class="file-icon">📄</span> <a href="OverView.md">OverView.md</a> — Kaggle 竞赛原始说明
+                    </div>
+                    <div class="file-item indent">
+                        <span class="file-icon">📄</span> <a href="PLAN.md">PLAN.md</a> — 项目实施计划
+                    </div>
+                    <div class="file-item indent">
+                        <span class="file-icon">🌐</span> <strong>index.html</strong> — 本页面
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">
+                <span class="icon">📊</span>
+                项目进度
+            </h2>
+            <div class="progress-grid">
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span class="progress-title">阶段 0：环境与数据准备</span>
+                        <span style="color: var(--success);">✓</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill done" style="width: 100%"></div></div>
+                    <div class="progress-count">初始化 Git、下载数据、建立 Notebook 骨架</div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span class="progress-title">阶段 1：数据探索分析（EDA）</span>
+                        <span style="color: var(--success);">✓</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill done" style="width: 100%"></div></div>
+                    <div class="progress-count">数据规模、缺失分布、特征与存活率关系</div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span class="progress-title">阶段 2：数据清洗</span>
+                        <span style="color: var(--success);">✓</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill done" style="width: 100%"></div></div>
+                    <div class="progress-count">Age / Embarked / Fare / Cabin 缺失处理</div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span class="progress-title">阶段 3：特征工程</span>
+                        <span style="color: var(--success);">✓</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill done" style="width: 100%"></div></div>
+                    <div class="progress-count">Title、FamilySize、IsAlone、Fare/Age 分箱</div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span class="progress-title">阶段 4：建模与评估</span>
+                        <span style="color: var(--warning);">🚧</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill partial" style="width: 25%"></div></div>
+                    <div class="progress-count">LR / DT / RF / GBDT / SVM 对比（进行中）</div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span class="progress-title">阶段 5-7：调优、提交、复盘</span>
+                        <span style="color: var(--text-secondary);">◯</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill pending" style="width: 0%"></div></div>
+                    <div class="progress-count">集成、提交 Kaggle、记录分数</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">
+                <span class="icon">🗂️</span>
+                数据字典
+            </h2>
+            <div class="card" style="overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>字段</th>
+                            <th>类型</th>
+                            <th>说明</th>
+                            <th>缺失情况</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>PassengerId</code></td>
+                            <td><span class="tag tag-int">int</span></td>
+                            <td>乘客编号</td>
+                            <td>无</td>
+                        </tr>
+                        <tr>
+                            <td><code>Survived</code></td>
+                            <td><span class="tag tag-int">int</span></td>
+                            <td>目标变量：0 = 遇难，1 = 幸存</td>
+                            <td>无（训练集）</td>
+                        </tr>
+                        <tr>
+                            <td><code>Pclass</code></td>
+                            <td><span class="tag tag-int">int</span></td>
+                            <td>舱位等级：1 / 2 / 3</td>
+                            <td>无</td>
+                        </tr>
+                        <tr>
+                            <td><code>Name</code></td>
+                            <td><span class="tag tag-str">str</span></td>
+                            <td>姓名（可提取称谓 Title）</td>
+                            <td>无</td>
+                        </tr>
+                        <tr>
+                            <td><code>Sex</code></td>
+                            <td><span class="tag tag-str">str</span></td>
+                            <td>性别：male / female</td>
+                            <td>无</td>
+                        </tr>
+                        <tr>
+                            <td><code>Age</code></td>
+                            <td><span class="tag tag-float">float</span></td>
+                            <td>年龄</td>
+                            <td>约 177 条</td>
+                        </tr>
+                        <tr>
+                            <td><code>SibSp</code></td>
+                            <td><span class="tag tag-int">int</span></td>
+                            <td>同行兄弟姐妹 / 配偶数量</td>
+                            <td>无</td>
+                        </tr>
+                        <tr>
+                            <td><code>Parch</code></td>
+                            <td><span class="tag tag-int">int</span></td>
+                            <td>同行父母 / 子女数量</td>
+                            <td>无</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ticket</code></td>
+                            <td><span class="tag tag-str">str</span></td>
+                            <td>船票号</td>
+                            <td>无</td>
+                        </tr>
+                        <tr>
+                            <td><code>Fare</code></td>
+                            <td><span class="tag tag-float">float</span></td>
+                            <td>票价</td>
+                            <td>少量</td>
+                        </tr>
+                        <tr>
+                            <td><code>Cabin</code></td>
+                            <td><span class="tag tag-str">str</span></td>
+                            <td>客舱号（缺失严重，建议转 HasCabin）</td>
+                            <td>约 687 条</td>
+                        </tr>
+                        <tr>
+                            <td><code>Embarked</code></td>
+                            <td><span class="tag tag-str">str</span></td>
+                            <td>登船港口：C / Q / S</td>
+                            <td>2 条</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">
+                <span class="icon">🚀</span>
+                快速开始
+            </h2>
+            <div class="card">
+                <h3>1. 打开 Notebook</h3>
+                <p>直接双击 <code>titanic-machine-learning-from-disaster.ipynb</code> 或在终端运行：</p>
+                <div class="code-block">
+                    <span class="command">jupyter notebook</span> titanic-machine-learning-from-disaster.ipynb
+                </div>
+            </div>
+            <div class="card">
+                <h3>2. 创建虚拟环境（推荐）</h3>
+                <div class="code-block">
+                    <span class="comment"># Windows</span><br>
+                    python -m venv .venv<br>
+                    .venv\Scripts\activate<br><br>
+                    <span class="comment"># 安装依赖</span><br>
+                    pip install numpy pandas matplotlib seaborn scikit-learn
+                </div>
+            </div>
+            <div class="card">
+                <h3>3. 生成提交文件</h3>
+                <p>按 Notebook 顺序执行后，生成 <code>submission.csv</code>：</p>
+                <div class="code-block">
+                    PassengerId,Survived<br>
+                    892,0<br>
+                    893,1<br>
+                    894,0
+                </div>
+                <p style="margin-top: 12px;">然后上传至 <a href="https://www.kaggle.com/c/titanic/submit" target="_blank">Kaggle 提交页</a>。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">
+                <span class="icon">📚</span>
+                参考资源
+            </h2>
+            <div class="card">
+                <ul class="checklist">
+                    <li><a href="https://www.kaggle.com/alexisbcook/titanic-tutorial" target="_blank">Alexis Cook's Titanic Tutorial</a></li>
+                    <li><a href="https://www.kaggle.com/code/gusthema/titanic-competition-w-tensorflow-decision-forests" target="_blank">Starter Notebook（TensorFlow Decision Forests）</a></li>
+                    <li><a href="https://www.kaggle.com/c/titanic/discussion" target="_blank">竞赛讨论区</a></li>
+                    <li><a href="https://www.kaggle.com/c/titanic/data" target="_blank">Kaggle 竞赛数据页</a></li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>
+                Titanic - Machine Learning from Disaster · 
+                <a href="https://www.kaggle.com/c/titanic" target="_blank">Kaggle Competition</a>
+            </p>
+            <p style="margin-top: 8px; font-size: 0.8rem;">
+                引用：Will Cukierski. Titanic - Machine Learning from Disaster. https://kaggle.com/competitions/titanic, 2012. Kaggle.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // 简单的进度条动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressFills = document.querySelectorAll('.progress-fill');
+            progressFills.forEach(fill => {
+                const width = fill.style.width;
+                fill.style.width = '0%';
+                setTimeout(() => {
+                    fill.style.width = width;
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>

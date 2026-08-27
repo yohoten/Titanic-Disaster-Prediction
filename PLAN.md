@@ -9,63 +9,63 @@
 - [x] 初始化 Git 仓库，建立目录结构
 - [x] 下载 `train.csv` / `test.csv` / `gender_submission.csv`
 - [x] 编写主 Notebook 骨架并导入数据
-- [ ] 补全 `requirements.txt`（numpy / pandas / matplotlib / seaborn / scikit-learn）
+- [x] 补全 `requirements.txt`（numpy / pandas / matplotlib / seaborn / scikit-learn）
 
 ---
 
-## 阶段 1：数据探索分析（EDA）
+## 阶段 1：数据探索分析（EDA）✅
 
 **目标**：理解数据结构、缺失分布与各特征和存活率的关系，为特征工程提供依据。
 
-- [ ] 查看数据规模、字段类型与基本信息（`train.info()` / `train.describe()`）
-- [ ] 计算各字段缺失值统计（重点关注 `Age` ~177、`Cabin` ~687、`Embarked` 2 条）
-- [ ] 观察目标变量分布（`Survived` 的整体存活率）
-- [ ] 分特征做存活率分析：
-  - [ ] `Pclass`：舱位等级与存活率的关系
-  - [ ] `Sex`：性别差异（女性存活率显著更高）
-  - [ ] `Age`：年龄分布与存活率（儿童 / 成人）
-  - [ ] `SibSp` / `Parch`：同行亲属数量
-  - [ ] `Fare`：票价分布
-  - [ ] `Embarked`：登船港口
-- [ ] 可视化输出（条形图、直方图、箱线图、相关热力图）
+- [x] 查看数据规模、字段类型与基本信息（`train.info()` / `train.describe()`）
+- [x] 计算各字段缺失值统计（重点关注 `Age` ~177、`Cabin` ~687、`Embarked` 2 条）
+- [x] 观察目标变量分布（`Survived` 的整体存活率）
+- [x] 分特征做存活率分析：
+  - [x] `Pclass`：舱位等级与存活率的关系
+  - [x] `Sex`：性别差异（女性存活率显著更高）
+  - [x] `Age`：年龄分布与存活率（儿童 / 成人）
+  - [x] `SibSp` / `Parch`：同行亲属数量
+  - [x] `Fare`：票价分布
+  - [x] `Embarked`：登船港口
+- [x] 可视化输出（条形图、直方图、箱线图、相关热力图）
 
 ---
 
-## 阶段 2：数据清洗
+## 阶段 2：数据清洗 ✅
 
-- [ ] 缺失值处理：
-  - [ ] `Age`：用分组中位数填充（按 `Pclass` + `Sex`），或基于特征预测填充
-  - [ ] `Embarked`：用众数（S）填充
-  - [ ] `Fare`：用中位数填充
-  - [ ] `Cabin`：缺失比例过高，转为「有无客舱号」的 0/1 特征或直接丢弃
-- [ ] 类型转换：将 `Sex`、`Embarked` 等类别变量编码
-
----
-
-## 阶段 3：特征工程
-
-- [ ] 基础类别编码：
-  - [ ] `Sex` → 0/1
-  - [ ] `Embarked` → One-Hot 或 Label Encoding
-  - [ ] `Pclass` → One-Hot
-- [ ] 从 `Name` 提取：
-  - [ ] 称谓 `Title`（Mr / Mrs / Miss / Master / 其他）
-  - [ ] 是否带亲属同行（结合 `SibSp` / `Parch`）
-- [ ] 组合/衍生特征：
-  - [ ] `FamilySize` = `SibSp` + `Parch` + 1
-  - [ ] `IsAlone` = 是否独自出行
-  - [ ] `Fare` 分箱 / 对数变换
-  - [ ] `Age` 分箱（儿童 / 青年 / 中年 / 老年）
-  - [ ] `Cabin` 首字母（甲板区域）作为类别特征
-- [ ] 特征筛选与标准化（数值特征做 StandardScaler）
+- [x] 缺失值处理：
+  - [x] `Age`：用分组中位数填充（按 `Pclass` + `Sex`），或基于特征预测填充
+  - [x] `Embarked`：用众数（S）填充
+  - [x] `Fare`：用中位数填充
+  - [x] `Cabin`：缺失比例过高，转为「有无客舱号」的 0/1 特征或直接丢弃
+- [x] 类型转换：将 `Sex`、`Embarked` 等类别变量编码
 
 ---
 
-## 阶段 4：建模与评估
+## 阶段 3：特征工程 ✅
 
-- [ ] 划分训练/验证集（`train_test_split`，分层抽样）
-- [ ] 建立交叉验证框架（如 `StratifiedKFold`，5 折）
-- [ ] 训练基准模型：
+- [x] 基础类别编码：
+  - [x] `Sex` → 0/1
+  - [x] `Embarked` → One-Hot 或 Label Encoding
+  - [x] `Pclass` → One-Hot
+- [x] 从 `Name` 提取：
+  - [x] 称谓 `Title`（Mr / Mrs / Miss / Master / 其他）
+  - [x] 是否带亲属同行（结合 `SibSp` / `Parch`）
+- [x] 组合/衍生特征：
+  - [x] `FamilySize` = `SibSp` + `Parch` + 1
+  - [x] `IsAlone` = 是否独自出行
+  - [x] `Fare` 分箱 / 对数变换
+  - [x] `Age` 分箱（儿童 / 青年 / 中年 / 老年）
+  - [x] `Cabin` 首字母（甲板区域）作为类别特征
+- [x] 特征筛选与标准化（数值特征做 StandardScaler）
+
+---
+
+## 阶段 4：建模与评估 🚧
+
+- [-] 划分训练/验证集（`train_test_split`，分层抽样）
+- [-] 建立交叉验证框架（如 `StratifiedKFold`，5 折）
+- [-] 训练基准模型：
   - [ ] 逻辑回归（Logistic Regression）
   - [ ] 决策树（Decision Tree）
   - [ ] 随机森林（Random Forest）
